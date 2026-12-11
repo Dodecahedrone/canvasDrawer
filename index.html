@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing app</title>
+    <style>
+        body { margin: 0; padding: 12px; font-family: system-ui, sans-serif; }
+        #toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+        #toolbar input[type="number"] { width: 60px; }
+        #drawing-board {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border: 1px solid #ccc;
+            background: #fff;
+            touch-action: none;
+            cursor: crosshair;
+        }
+        #status { margin-top: 8px; font-size: 14px; color: #555; min-height: 1.2em; }
+        #status.error { color: #b00020; }
+        #status.ok { color: #1b6e2d; }
+    </style>
+</head>
+<body>
+    <section class="container">
+        <div id="toolbar">
+            <label for="stroke">Stroke</label>
+            <input id="stroke" name="stroke" type="color" value="#000000">
+            <label for="lineWidth">Line Width</label>
+            <input id="lineWidth" name="lineWidth" type="number" value="5" min="1" max="50">
+            <button id="clear" type="button">Clear</button>
+            <button id="save" type="button">Save</button>
+        </div>
+        <div class="drawing-board">
+            <canvas id="drawing-board" width="500" height="400"></canvas>
+        </div>
+        <div id="status"></div>
+    </section>
+    <script src="./index.js"></script>
+</body>
+</html>
