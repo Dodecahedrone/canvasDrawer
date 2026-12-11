@@ -1,5 +1,5 @@
 // ===== CONFIG: fill these in =====
-const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbwnUnZeUGxQh_Gwiu6IcY6RinC_RqZKWgL_7skB29gVjq93th_k8PldRlgg4RQYy-VdPg/exec';
+const ENDPOINT_URL = 'PASTE_YOUR_APPS_SCRIPT_/exec_URL_HERE';
 const SECRET = 'ivibecodedthisimsorrybutimrunningoutoftime';
 const JPEG_QUALITY = 0.7;
 // =================================
@@ -22,6 +22,14 @@ let lineWidth = 5;
 let lastX = 0;
 let lastY = 0;
 let hasDrawn = false;
+let isEraser = false;
+const eraserBtn = document.getElementById('eraser');
+
+function setEraser(on) {
+    isEraser = on;
+    eraserBtn.classList.toggle('active', on);
+    eraserBtn.setAttribute('aria-pressed', String(on));
+}
 
 function setStatus(msg, cls) {
     statusEl.textContent = msg;
@@ -39,7 +47,10 @@ function getPos(e) {
 }
 
 function setPenStyle() {
-    ctx.strokeStyle = strokeColor;
+    // "destination-out" removes pixels instead of painting over them,
+    // so erased areas become transparent (white in the exported JPG).
+    ctx.globalCompositeOperation = isEraser ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = isEraser ? '#000000' : strokeColor;
     ctx.lineWidth = lineWidth;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -136,12 +147,17 @@ toolbar.addEventListener('click', e => {
         ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
         hasDrawn = false;
         setStatus('');
+    } else if (e.target.id === 'eraser') {
+        setEraser(!isEraser);
     } else if (e.target.id === 'save') {
         saveDrawing();
     }
 });
 
 toolbar.addEventListener('change', e => {
-    if (e.target.id === 'stroke') strokeColor = e.target.value;
+    if (e.target.id === 'stroke') {
+        strokeColor = e.target.value;
+        setEraser(false); // picking a color switches back to the pen
+    }
     if (e.target.id === 'lineWidth') lineWidth = e.target.value;
 });
