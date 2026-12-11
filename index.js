@@ -1,5 +1,5 @@
 // ===== CONFIG: fill these in =====
-const ENDPOINT_URL = 'PASTE_YOUR_APPS_SCRIPT_/exec_URL_HERE';
+const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbwnUnZeUGxQh_Gwiu6IcY6RinC_RqZKWgL_7skB29gVjq93th_k8PldRlgg4RQYy-VdPg/exec';
 const SECRET = 'ivibecodedthisimsorrybutimrunningoutoftime';
 const JPEG_QUALITY = 0.7;
 // =================================
